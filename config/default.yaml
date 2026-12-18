@@ -1,0 +1,64 @@
+# Default configuration. Values mirror the TradingView v1.1 Swing script.
+# Base timeframe this was tuned on: H1. For H4 base, set structure_tf to "1D"
+# (structure timeframe should be a multiple of the base timeframe, not equal to it).
+
+enable_long: true
+enable_short: true
+
+structure:
+  structure_tf: "4h" # fixed-length intraday timeframe, e.g. "4h", "1D"
+  struct_pivot_len: 3 # bars on each side for higher-timeframe pivots
+  leg_pivot_len: 5 # bars on each side for base-timeframe leg pivots
+  min_atr_pct: 0.55 # minimum ATR as % of price for a valid leg
+
+fib:
+  zone_near: 0.382
+  zone_far: 0.786
+  entry1: 0.580 # layer 1 limit level
+  entry2: 0.680 # layer 2 limit level
+  layer1_pct: 50.0 # share of risk budget assigned to layer 1
+
+timing:
+  rsi_len: 8
+  rsi_lookback: 7
+  rsi_os: 35.0 # long timing zone
+  rsi_ob: 65.0 # short timing zone
+  wick_min: 0.3 # minimum rejection wick as fraction of bar range
+
+risk:
+  initial_capital: 10000.0
+  atr_len: 14
+  sl_buffer: 0.6 # stop buffer beyond leg extreme, in ATR
+  rr_min: 1.1 # minimum reward/risk to TP1
+  tp2_ext: 1.272 # TP2 as leg extension
+  use_breakeven: true # move layer 2 stop to its entry level after TP1
+  pending_max_bars: 24
+  cooldown_bars: 8 # bars to wait after a structure-break cancel
+  cancel_unfilled_on_break: true # deviation from Pine; see README
+  risk_pct: 2.0 # equity risk per setup, percent
+  max_position_pct: 80.0 # cap on notional, percent of equity
+
+regime:
+  enabled: true
+  ema_len: 21
+  adx_len: 14
+  adx_enter: 25
+  adx_exit: 20
+  use_adx_gate: false # require ADX trend state to enter
+  chop_len: 20
+  chop_max_cross: 5 # EMA crosses allowed in chop_len bars
+  use_flat_gate: false
+  slope_len: 10
+  slope_min: 0.0
+
+volume_profile:
+  filter_by_vp: false # hard filter: entry must be near POC/VA on the same side
+  length: 180
+  rows: 40
+  value_area_pct: 70.0
+  update_every: 4
+  near_atr: 0.6
+
+costs:
+  commission_pct: 0.02 # per side, percent of notional
+  slippage_px: 0.0 # adverse slippage on stop and market fills, in price units
